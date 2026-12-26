@@ -11,6 +11,10 @@ export class CustomerLoginPage {
     await this.page.goto('/angularJs-protractor/BankingProject/#/customer');
   }
 
+  async reload() {
+    await this.page.reload();
+  }
+
   async waitForOpened() {
     await this.page.waitForURL(
       '/angularJs-protractor/BankingProject/#/customer',
@@ -32,5 +36,17 @@ export class CustomerLoginPage {
   async assertSelectCustomerDropdownContainsValue(value) {
     const currentOptionText = this.customerDropDown;
     await expect(currentOptionText).toHaveValue(value);
+  }
+
+  async assertLoginButtonIsVisible() {
+    await expect(this.loginButton).toBeVisible();
+  }
+
+  async assertLoginButtonIsHidden() {
+    await expect(this.loginButton).toBeHidden();
+  }
+
+  async assertSelectCustomerDropdownNotContainsOption(customerName) {
+    await expect(this.customerDropDown).not.toContainText(customerName);
   }
 }
