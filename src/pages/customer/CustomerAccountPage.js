@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 export class CustomerAccountPage {
   constructor(page) {
     this.page = page;
-    this.accountIdDropDown = page.getByTestId('accountSelect');
+    this.accountIdDropDown = page.locator('#accountSelect');
     this.accountDataLine = page
       .locator('div')
       .filter({
@@ -99,6 +99,6 @@ export class CustomerAccountPage {
   }
 
   async selectAccount(accountNumber) {
-    await this.accountIdDropDown.selectOption(accountNumber);
+    await this.accountIdDropDown.selectOption({ label: accountNumber });
   }
 }

@@ -17,7 +17,7 @@ export class BankHomePage {
   }
 
   async waitForOpened() {
-    await this.page.waitForURL('/angularJs-protractor/BankingProject/#/login');
+    await this.page.waitForURL('**/angularJs-protractor/BankingProject/#/login');
   }
 
   async clickCustomerLoginButton() {

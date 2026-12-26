@@ -29,9 +29,6 @@ test('Assert balance changes after deposit and withdraw', async ({ page }) => {
   await accountPage.clickWithdrawlFormButton();
   await accountPage.assertWithdrawSuccessfulMessageIsVisible();
   await accountPage.assertAccountLineContainsText(`Balance : ${deposit - withdraw}`);
-
-  // Transactions table is not checked here: the app's date filter hides
-  // transactions created within the same second (app bug).
 });
 
 test('Assert customer without account sees "open an account" message', async ({ page }) => {

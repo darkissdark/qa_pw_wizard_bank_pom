@@ -19,14 +19,15 @@ test('Assert opened account is shown to the customer', async ({ page }) => {
   await openAccountPage.selectCustomer('Ron Weasly');
   await openAccountPage.selectCurrency('Pound');
   const alertText = await openAccountPage.clickProcessButtonAndGetAlertText();
-  expect(alertText).toContain('Account created successfully with account Number :1016');
+  expect(alertText).toContain('Account created successfully with account Number :');
+  const accountNumber = alertText.split(':')[1];
 
   await customerLoginPage.open();
   await customerLoginPage.reload();
   await customerLoginPage.selectCustomer('Ron Weasly');
   await customerLoginPage.clickLoginButton();
-  await accountPage.selectAccount('1016');
-  await accountPage.assertAccountLineContainsText('Account Number : 1016');
+  await accountPage.selectAccount(accountNumber);
+  await accountPage.assertAccountLineContainsText(`Account Number : ${accountNumber}`);
   await accountPage.assertAccountLineContainsText('Balance : 0');
   await accountPage.assertAccountLineContainsText('Currency : Pound');
 });

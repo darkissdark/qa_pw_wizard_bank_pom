@@ -3,8 +3,8 @@ import { expect } from '@playwright/test';
 export class OpenAccountPage {
   constructor(page) {
     this.page = page;
-    this.customerDropDown = page.getByTestId('userSelect');
-    this.currencyDropDown = page.getByTestId('currency');
+    this.customerDropDown = page.locator('#userSelect');
+    this.currencyDropDown = page.locator('#currency');
     this.processButton = page.getByRole('button', { name: 'Process' });
     this.customersButton = page.getByRole('button', { name: 'Customers' });
   }
@@ -20,11 +20,11 @@ export class OpenAccountPage {
   }
 
   async selectCustomer(customerName) {
-    await this.customerDropDown.selectOption(customerName);
+    await this.customerDropDown.selectOption({ label: customerName });
   }
 
   async selectCurrency(currency) {
-    await this.currencyDropDown.selectOption(currency);
+    await this.currencyDropDown.selectOption({ label: currency });
   }
 
   async clickProcessButton() {

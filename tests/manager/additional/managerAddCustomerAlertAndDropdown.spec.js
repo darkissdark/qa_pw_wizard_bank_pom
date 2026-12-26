@@ -23,7 +23,7 @@ test('Assert success alert is shown after adding customer', async ({ page }) => 
   await addCustomerPage.fillPostCodeField(postCode);
   const alertText = await addCustomerPage.clickAddCustomerFormButtonAndGetAlertText();
 
-  expect(alertText).toContain('Customer added successfully with customer id :6');
+  expect(alertText).toContain('Customer added successfully with customer id :');
   await addCustomerPage.assertFirstNameFieldIsEmpty();
   await addCustomerPage.assertLastNameFieldIsEmpty();
   await addCustomerPage.assertPostCodeFieldIsEmpty();
@@ -44,8 +44,13 @@ test('Assert new customer appears in Customer Login drop-down', async ({ page })
   const customerLoginPage = new CustomerLoginPage(page);
 
   await addCustomerPage.open();
-  await addCustomerPage.addCustomer(firstName, lastName, postCode);
+  await addCustomerPage.fillFirstNameField(firstName);
+  await addCustomerPage.fillLastNameField(lastName);
+  await addCustomerPage.fillPostCodeField(postCode);
+  const alertText = await addCustomerPage.clickAddCustomerFormButtonAndGetAlertText();
+  const customerId = alertText.split(':')[1];
+
   await customerLoginPage.open();
   await customerLoginPage.selectCustomer(`${firstName} ${lastName}`);
-  await customerLoginPage.assertSelectCustomerDropdownContainsValue('6');
+  await customerLoginPage.assertSelectCustomerDropdownContainsValue(customerId);
 });
