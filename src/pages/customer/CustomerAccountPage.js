@@ -27,10 +27,6 @@ export class CustomerAccountPage {
       'Transaction Failed. You can not withdraw amount more than the balance.',
     );
     this.logoutButton = page.getByRole('button', { name: 'Logout' });
-    this.withdrawSuccessfulMessage = page.getByText('Transaction successful');
-    this.welcomeMessage = page.locator('strong').filter({ hasText: 'Welcome' });
-    this.noAccountMessage = page.getByText('Please open an account with us.');
-    this.withdrawAmountLabel = page.getByText('Amount to be Withdrawn');
   }
 
   async open() {
@@ -80,22 +76,6 @@ export class CustomerAccountPage {
 
   async assertWithdrawNoBalanceErrorMessageIsVisible() {
     await expect(this.withdrawNoBalanceErrorMessage).toBeVisible();
-  }
-
-  async waitForWithdrawFormIsOpened() {
-    await expect(this.withdrawAmountLabel).toBeVisible();
-  }
-
-  async assertWithdrawSuccessfulMessageIsVisible() {
-    await expect(this.withdrawSuccessfulMessage).toBeVisible();
-  }
-
-  async assertWelcomeMessageContainsText(text) {
-    await expect(this.welcomeMessage).toContainText(text);
-  }
-
-  async assertNoAccountMessageIsVisible() {
-    await expect(this.noAccountMessage).toBeVisible();
   }
 
   async selectAccount(accountNumber) {

@@ -1,5 +1,3 @@
-import { expect } from '@playwright/test';
-
 export class BankHomePage {
   constructor(page) {
     this.page = page;
@@ -9,15 +7,10 @@ export class BankHomePage {
     this.bankManagerLoginButton = page.getByRole('button', {
       name: 'Bank Manager Login',
     });
-    this.homeButton = page.getByRole('button', { name: 'Home' });
   }
 
   async open() {
     await this.page.goto('/angularJs-protractor/BankingProject/#/login');
-  }
-
-  async waitForOpened() {
-    await this.page.waitForURL('**/angularJs-protractor/BankingProject/#/login');
   }
 
   async clickCustomerLoginButton() {
@@ -26,17 +19,5 @@ export class BankHomePage {
 
   async clickBankManagerLoginButton() {
     await this.bankManagerLoginButton.click();
-  }
-
-  async clickHomeButton() {
-    await this.homeButton.click();
-  }
-
-  async assertCustomerLoginButtonIsVisible() {
-    await expect(this.customerLoginButton).toBeVisible();
-  }
-
-  async assertBankManagerLoginButtonIsVisible() {
-    await expect(this.bankManagerLoginButton).toBeVisible();
   }
 }

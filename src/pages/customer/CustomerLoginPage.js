@@ -38,14 +38,6 @@ export class CustomerLoginPage {
     await expect(currentOptionText).toHaveValue(value);
   }
 
-  async assertLoginButtonIsVisible() {
-    await expect(this.loginButton).toBeVisible();
-  }
-
-  async assertLoginButtonIsHidden() {
-    await expect(this.loginButton).toBeHidden();
-  }
-
   async assertSelectCustomerDropdownNotContainsOption(customerName) {
     await expect(this.customerDropDown).not.toContainText(customerName);
   }
