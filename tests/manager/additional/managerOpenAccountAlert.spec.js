@@ -20,7 +20,7 @@ test('Assert opened account is shown to the customer', async ({ page }) => {
   await openAccountPage.selectCurrency('Pound');
   const alertText = await openAccountPage.clickProcessButtonAndGetAlertText();
   expect(alertText).toContain('Account created successfully with account Number :');
-  const accountNumber = alertText.split(':')[1];
+  const accountNumber = alertText.split(':')[1].trim();
 
   await customerLoginPage.open();
   await customerLoginPage.reload();

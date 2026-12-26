@@ -48,7 +48,7 @@ test('Assert new customer appears in Customer Login drop-down', async ({ page })
   await addCustomerPage.fillLastNameField(lastName);
   await addCustomerPage.fillPostCodeField(postCode);
   const alertText = await addCustomerPage.clickAddCustomerFormButtonAndGetAlertText();
-  const customerId = alertText.split(':')[1];
+  const customerId = alertText.split(':')[1].trim();
 
   await customerLoginPage.open();
   await customerLoginPage.selectCustomer(`${firstName} ${lastName}`);
